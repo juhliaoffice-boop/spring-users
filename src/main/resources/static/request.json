@@ -1,0 +1,12 @@
+
+[
+
+{"username": "jamessmith","password": "Password123","email": "james.smith@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+,
+{"username": "jamessmith1","password": "Password1231","email": "james.smith1@gmails.com","doB": "1991-05-15","creditCard": "3456-1234-5678-9012"}
+,
+{"username": "jamessmith2","password": "Password1232","email": "james.smith2@gmails.com","doB": "1992-05-15","creditCard": "5678-9012-3456-1234"}
+,
+{"username": "jamessmith3","password": "Password1233","email": "james.smith3@gmails.com","doB": "1993-05-15","creditCard": "9012-3456-1234-5678"}
+
+]

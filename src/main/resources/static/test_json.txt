@@ -1,0 +1,34 @@
+
+
+{"username": "jamessmith","password": "Password123","email": "james.smith@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+{"username": "jamessmith1","password": "Password1231","email": "james.smith1@gmails.com","doB": "1991-05-15","creditCard": "3456-1234-5678-9012"}
+
+{"username": "jamessmith2","password": "Password1232","email": "james.smith2@gmails.com","doB": "1992-05-15","creditCard": "5678-9012-3456-1234"}
+
+{"username": "jamessmith3","password": "Password1233","email": "james.smith3@gmails.com","doB": "1993-05-15","creditCard": "9012-3456-1234-5678"}
+
+Duplicate username
+{"username": "jamessmith","password": "Password123","email": "james.smith@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+Under 18
+{"username": "jamessmith4","password": "Password1234","email": "james.smith4@gmails.com","doB": "2020-05-15","creditCard": "1234-5678-9012-3456"}
+
+Wrong format:
+short password
+{"username": "jamessmith5","password": "pwd","email": "james.smith5@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+no uppercase password
+{"username": "jamessmith6","password": "password1236","email": "james.smith6@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+no number password
+{"username": "jamessmith7","password": "Password","email": "james.smith7@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+username contains spaces
+{"username": "james smith","password": "Password123","email": "james.smith@gmails.com","doB": "1990-05-15","creditCard": "1234-5678-9012-3456"}
+
+
+dob
+email
+credit card
+
