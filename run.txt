@@ -1,0 +1,42 @@
+mvn clean package -DskipTests
+#Build local Docker image:
+docker build --progress=plain -t users-app .
+
+#Tag the docker file with AWS
+docker tag users-app:latest 824865426396.dkr.ecr.us-east-1.amazonaws.com/users-app:latest
+
+#Push it to EC2
+docker push 824865426396.dkr.ecr.us-east-1.amazonaws.com/users-app:latest
+
+#Copy jar file to EC2 instance:
+scp -i /home/iulia/Downloads/cg-users-key-pair.pem target/Users-0.0.1-SNAPSHOT.jar ec2-user@54.226.78.184:~/
+
+#Connect to the instance:
+ssh -i /home/iulia/Downloads/cg-users-key-pair.pem ec2-user@54.226.78.184
+
+(#Install java 21 on the instance:
+sudo yum update -y
+sudo yum install -y java-21-amazon-corretto-headless
+)
+
+#Run the app on AWS:
+nohup java -jar Users-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+
+#Restart App:
+#SSH into EC2
+#Remove the old files from EC2
+rm /home/ec2-user/appdb*
+#Find and kill the old process
+pkill -f Users-0.0.1-SNAPSHOT.jar
+# Start the new one using the new jar
+nohup java -jar Users-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+
+#AWS logs
+cat app.log
+
+#Link to H2 DB in AWS
+http://54.226.78.184:8080/h2-console/
+
+
+#Link to appon AWS
+http://54.226.78.184:8080/

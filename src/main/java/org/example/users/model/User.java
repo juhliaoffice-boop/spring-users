@@ -35,7 +35,7 @@ public class User {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate doB;
 
-    @Pattern(regexp = "^\\d{16}$")
+    @Pattern(regexp = "^$|^\\d{16}$")
     private String creditCard;
 
     public boolean isOver18(LocalDate doB){
