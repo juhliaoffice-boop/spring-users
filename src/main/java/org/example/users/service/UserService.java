@@ -4,6 +4,7 @@ import org.example.users.model.User;
 import org.example.users.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.HttpClientErrorException;
 
 import java.time.LocalDate;
@@ -13,13 +14,12 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
-    private List<User> usersList;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    public List<User> getUsers(Boolean withCreditCard) {
+    public List<User> getUsers(@RequestParam(defaultValue = "false") Boolean withCreditCard) {
         List<User> users = userRepository.findAll();
         System.out.println("users size: " + users.size());
 

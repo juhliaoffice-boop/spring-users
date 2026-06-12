@@ -2,14 +2,14 @@ package org.example.users.controller;
 
 import jakarta.validation.Valid;
 import org.example.users.model.User;
-//import org.example.users.repository.UserRepository;
-import org.example.users.repository.UserRepository;
 import org.example.users.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+//import org.example.users.repository.UserRepository;
 
 @RestController
 public class UserController {

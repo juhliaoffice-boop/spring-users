@@ -8,8 +8,6 @@ import jakarta.validation.constraints.Pattern;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
-import java.time.Period;
-import java.util.Date;
 
 @Entity
 @Table(name = "users")
@@ -35,13 +33,9 @@ public class User {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate doB;
 
-    @Pattern(regexp = "^$|^\\d{16}$")
+    @Pattern(regexp = "^$|^\\d{16}$",
+            message = "Credit card number must contain 16 digits only")
     private String creditCard;
-
-    public boolean isOver18(LocalDate doB){
-        int age = Period.between(doB, LocalDate.now()).getYears();
-        return  age >= 18;
-    }
 
     public Long getId() {
         return id;

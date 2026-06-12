@@ -1,9 +1,17 @@
+Before packaging, don't forget to switch the H2 DB address from local to AWS
+spring.datasource.url=jdbc:h2:file:/home/ec2-user/appdb;AUTO_SERVER=TRUE
+#spring.datasource.url=jdbc:h2:mem:testdb
+
 mvn clean package -DskipTests
 #Build local Docker image:
 docker build --progress=plain -t users-app .
 
 #Tag the docker file with AWS
 docker tag users-app:latest 824865426396.dkr.ecr.us-east-1.amazonaws.com/users-app:latest
+
+(#If authentication has expired:
+#aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 824865426396.dkr.ecr.us-east-1.amazonaws.com
+)
 
 #Push it to EC2
 docker push 824865426396.dkr.ecr.us-east-1.amazonaws.com/users-app:latest
@@ -14,7 +22,7 @@ scp -i /home/iulia/Downloads/cg-users-key-pair.pem target/Users-0.0.1-SNAPSHOT.j
 #Connect to the instance:
 ssh -i /home/iulia/Downloads/cg-users-key-pair.pem ec2-user@54.226.78.184
 
-(#Install java 21 on the instance:
+(#FIrst time: Install java 21 on the EC2 instance:
 sudo yum update -y
 sudo yum install -y java-21-amazon-corretto-headless
 )

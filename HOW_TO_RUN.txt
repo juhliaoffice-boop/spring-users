@@ -1,0 +1,27 @@
+To access the application running on AWS
+http://54.226.78.184:8080/users
+http://54.226.78.184:8080/payments
+
+To access the application running locally
+To get all the registered users:
+http://localhost:8080/users
+
+To get all the users with a credit card
+http://localhost:8080/users?withCreditCard=yes
+
+To get all the users without a credit card
+http://localhost:8080/users?withCreditCard=no
+
+To register a new user with a credit card
+http://localhost:8080/users?username=jamessmith&password=Password123&email=james.smith@gmails.com&doB=1990-05-15&creditCard=1234567890123456
+http://localhost:8080/users?username=jamessmith1&password=Password1231&email=james.smith1@gmails.com&doB=1991-05-15&creditCard=0000345612345678
+
+To register a new user without a credit card
+http://localhost:8080/users?username=jamessmith10&password=Password1231&email=james.smith1@gmails.com&doB=1991-05-15
+
+To create a new payment
+http://localhost:8080/payments?creditCard=1234567890123456&amount=123
+
+To get all the existing payments
+http://localhost:8080/payments
+

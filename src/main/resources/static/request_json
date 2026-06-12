@@ -5,7 +5,11 @@ valid
 
 valid
 {"username": "jamessmith1","password": "Password1231","email": "james.smith1@gmails.com","doB": "1991-05-15","creditCard": "0000345612345678"}
-?username=jamessmith10&password=Password1231&email=james.smith1@gmails.com&doB=1991-05-15&creditCard=0000345612345678
+?username=jamessmith1&password=Password1231&email=james.smith1@gmails.com&doB=1991-05-15&creditCard=0000345612345678
+
+valid, no credit card
+{"username": "jamessmith10","password": "Password1231","email": "james.smith1@gmails.com","doB": "1991-05-15"}
+?username=jamessmith10&password=Password1231&email=james.smith1@gmails.com&doB=1991-05-15
 
 wrong email
 {"username": "jamessmith2","password": "Password1232","email": "james.smith2.gmails.com","doB": "1992-05-15","creditCard": "5678901234561234"}
@@ -17,8 +21,8 @@ wrong ccard
 
 
 /payments
-{"creditCard": "9012345612345678", "amount": "123"}
-?creditCard=9012345612345678&amount=123
+{"creditCard": "1234567890123456", "amount": "123"}
+?creditCard=1234567890123456&amount=123
 
 {"creditCard": "0000345612345678", "amount": "123"}
 ?creditCard=0000345612345678&amount=123
